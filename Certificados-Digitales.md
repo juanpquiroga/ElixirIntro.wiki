@@ -1,10 +1,10 @@
-Listas de revocacion
+Listas de revocación
 
 Las CRL - Certificate revocation List, son certificados que han sido revocados por diferentes motivos entre ellos compromiso, perdida, etc.
 
-Cuando se tienen en cuenta deben poderse revisar si estos certificados se encuentran validos todavia a traves de listas que son actualizadas a diario por cada uno de las entidades certificadoras.
+Cuando se tienen en cuenta, se debe revisar si un certificado se es válido todavía a través de listas que son actualizadas a diario por cada uno de las entidades certificadoras, para ello es importante asegurarse de ver la entidad certificadora asociada al certificado.
 
-En python se puede hacer asi, en este caso se toma como base digicert.
+A continuación se muestra como recuperar la lista de los CRLs a través del sitio que dispone la entidad certificadora, en este caso se toma como base digicert.
 
 ```
 http = urllib3.PoolManager()

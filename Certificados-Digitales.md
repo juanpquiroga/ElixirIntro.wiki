@@ -1,4 +1,4 @@
-Listas de revocación
+# Listas de revocación
 
 Las CRL - Certificate revocation List, son certificados que han sido revocados por diferentes motivos entre ellos compromiso, perdida, etc.
 

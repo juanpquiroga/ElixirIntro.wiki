@@ -73,6 +73,8 @@ import os
 class PeerCertWSGIRequestHandler( werkzeug.serving.WSGIRequestHandler ):
     """
     Recupera el certificado x509 cuando se conecta el cliente
+    Este código es necesario si se quiere utilizar el certificado cargado posteriormente para
+    hacer una validación ya sea del common name o de la validez
     """
     def make_environ(self):
         environ = super(PeerCertWSGIRequestHandler, self).make_environ()
@@ -101,6 +103,11 @@ ssl_context.load_cert_chain( certfile=app_cert,
     password=app_key_password )
 # Asegura que el cliente para autenticarse debe utilizar un certificado digital 
 ssl_context.verify_mode = ssl.CERT_REQUIRED
+
+@app.route('/')
+def hello_world():
+    # este endpoint se encuentra protegido por Mutual Authentication TLS
+    return "<html><body>Hola mundo</body></html>"
 ```
 
 Importante tener en cuenta que cacerts corresponde a los certificados reconocidos como válidos, contiene llaves públicas de las entidades certificadoras, puede ser la raíz o la subordinada.
